@@ -1,16 +1,18 @@
 #!/bin/bash
-# Install the driver for the Alfa (Realtek RTL88xxAU) card and put wlan0 in
-# monitor mode.
+# Install the driver for the Alfa (Realtek RTL88xxAU) card and put it in
+# monitor mode. Usage: configure-alfa-monitor.sh [interface], default wlan0.
 
 set -euo pipefail
 
-# Run update in case clean was run before
-sudo apt update
+IFACE="${1:-wlan0}"
 
-sudo apt install -y realtek-rtl88xxau-dkms
+# Run update in case clean was run before
+sudo apt-get update
+
+sudo apt-get install -y realtek-rtl88xxau-dkms
 sudo modprobe 88XXau
 
-sudo ip link set wlan0 down
+sudo ip link set "$IFACE" down
 sleep 1
-sudo iw dev wlan0 set type monitor
-sudo ip link set wlan0 up
+sudo iw dev "$IFACE" set type monitor
+sudo ip link set "$IFACE" up
