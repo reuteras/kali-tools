@@ -6,8 +6,10 @@ function info-message() {
     echo "**** INFO: $*"
 }
 
+# apt-get without questions. Waits up to 10 minutes for the dpkg lock.
 function apt-noninteractive() {
-    sudo DEBIAN_FRONTEND=noninteractive APT_LISTCHANGES_FRONTEND=none apt \
+    sudo DEBIAN_FRONTEND=noninteractive APT_LISTCHANGES_FRONTEND=none apt-get \
+        -o DPkg::Lock::Timeout=600 \
         -o Dpkg::Options::=--force-confold \
         -o Dpkg::Options::=--force-confdef \
         "$@"
@@ -35,9 +37,9 @@ PACKAGES=(
     pv
 )
 
-info-message "Running apt update."
-sudo apt -qq update
-info-message "Running apt dist-upgrade."
+info-message "Running apt-get update."
+apt-noninteractive -qq update
+info-message "Running apt-get dist-upgrade."
 apt-noninteractive -y dist-upgrade
 
 ARCH=$(uname -m)
