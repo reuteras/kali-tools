@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>kali-tools</title>
+  <rect width="512" height="512" fill="#1b3a6b"/>
+  <circle cx="256" cy="256" r="128" fill="none" stroke="#ffffff" stroke-width="30"/>
+  <path d="M256 72 V176 M256 336 V440 M72 256 H176 M336 256 H440" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="34" fill="#e4572e"/>
+</svg>
