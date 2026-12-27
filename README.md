@@ -1,5 +1,7 @@
 # kali-tools
 
+<img src="assets/logo.png" alt="kali-tools icon" width="96">
+
 [![Linter](https://github.com/reuteras/kali-tools/actions/workflows/linter.yml/badge.svg)](https://github.com/reuteras/kali-tools/actions/workflows/linter.yml)
 
 Tools and configurations for my [Kali](https://www.kali.org/) installation.
