@@ -97,5 +97,12 @@ if ! shopt -oq posix; then
     fi
 fi
 
-PATH="$PATH:$HOME/kali-tools/bin"
+# ~/bin is used by the install scripts and ~/.local/bin by pipx
+for dir in "$HOME/bin" "$HOME/.local/bin" "$HOME/kali-tools/bin"; do
+    case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) PATH="$PATH:$dir";;
+    esac
+done
+unset dir
 export PATH

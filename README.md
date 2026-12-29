@@ -14,7 +14,7 @@ Basic installation is done with:
 
 The repository includes a Makefile with the following targets:
 
-- `make install` - install my versions of _.bashrc_, _.bash_aliases_ and _.vimrc_
+- `make install` - install my versions of _.bashrc_, _.bash_aliases_ and _.vimrc_. Existing files that differ are saved as numbered backups, for example `.bashrc.~1~`
 - `make update` - update the installed packages
 - `make clean` - remove cached packages and zero free disk space before shrinking a VM disk
 - `make test` - run shellcheck on the scripts
