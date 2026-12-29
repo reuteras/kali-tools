@@ -83,10 +83,10 @@ The script installs the pinned release binary on x86_64 and builds the same tag 
 
 ```bash
 ./bin/install-masstin.sh
-masstin -a parse-massive -d /evidence/case -o timeline.csv
+masstin -a parse -d /evidence/case -o timeline.csv
 ```
 
-The script installs the pinned release binary on x86_64 and builds the same tag with Cargo on arm64. Use the GitHub releases, the version on crates.io is outdated.
+The script installs the pinned release binary on x86_64 and builds the same tag with Cargo on arm64. The version on crates.io can be older than the GitHub release.
 
 ## Other tools
 
