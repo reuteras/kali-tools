@@ -31,7 +31,7 @@ aarch64)
     ;;
 esac
 
-if [[ -x "$BIN_DIR/capa" && "$("$BIN_DIR/capa" --version 2>&1)" == *"v${VERSION}"* ]]; then
+if [[ -x "$BIN_DIR/capa" && "$("$BIN_DIR/capa" --version 2>&1)" == *" ${VERSION}" ]]; then
     exit 0
 fi
 

@@ -8,7 +8,10 @@ clean:
 	./bin/clean.sh
 
 install:
-	for file in $(DOTFILES); do install -m 600 "$$file" "$$HOME/$$file"; done
+	for file in $(DOTFILES); do \
+		cmp -s "$$file" "$$HOME/$$file" || \
+		install -m 600 --backup=numbered "$$file" "$$HOME/$$file" || exit 1; \
+	done
 	mkdir -p "$$HOME/.vim/.undo"
 
 test:
