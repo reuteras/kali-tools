@@ -28,7 +28,8 @@ x86_64)
     ;;
 aarch64)
     # No prebuilt arm64 binary upstream, build the tagged release with Cargo.
-    sudo apt install -y build-essential cargo pkg-config
+    sudo apt-get update
+    sudo apt-get install -y build-essential cargo pkg-config
     cargo install --locked --root "$HOME/.local" \
         --git https://github.com/jupyterj0nes/masstin --tag "v${VERSION}"
     ln -sf "$HOME/.local/bin/masstin" "$BIN_DIR/masstin"

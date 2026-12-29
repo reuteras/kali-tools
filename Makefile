@@ -1,8 +1,11 @@
-.PHONY: all clean install test update
+.PHONY: all check-versions clean install test update
 
 DOTFILES := .bashrc .bash_aliases .vimrc
 
 all: install
+
+check-versions:
+	./bin/check-versions.sh
 
 clean:
 	./bin/clean.sh

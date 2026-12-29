@@ -6,9 +6,11 @@
 
 Tools and configurations for my [Kali](https://www.kali.org/) installation.
 
-Basic installation is done with:
+Clone the repository to _~/kali-tools_, since _.bashrc_ adds _~/kali-tools/bin_ to `PATH`, and run the basic installation:
 
 ```bash
+git clone https://github.com/reuteras/kali-tools.git ~/kali-tools
+cd ~/kali-tools
 ./bin/setup.sh
 ```
 
@@ -17,7 +19,10 @@ The repository includes a Makefile with the following targets:
 - `make install` - install my versions of _.bashrc_, _.bash_aliases_ and _.vimrc_. Existing files that differ are saved as numbered backups, for example `.bashrc.~1~`
 - `make update` - update the installed packages
 - `make clean` - remove cached packages and zero free disk space before shrinking a VM disk
+- `make check-versions` - compare the pinned tool versions with the latest releases (also run weekly by GitHub Actions)
 - `make test` - run shellcheck on the scripts
+
+The shell configuration is for bash, but the default shell in Kali is zsh. Change to bash with `chsh -s /bin/bash` and log in again to use it.
 
 Install scripts exist for the following tools:
 
@@ -42,6 +47,7 @@ I have a wireless card from [Alfa](https://www.alfa.com.tw/). To install the dri
 The script does the following:
 
 ```bash
+sudo apt-get update
 sudo apt-get install -y realtek-rtl88xxau-dkms
 sudo modprobe 88XXau
 sudo ip link set wlan0 down
