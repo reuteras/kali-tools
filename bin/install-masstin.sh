@@ -3,8 +3,8 @@
 # masstin parses Windows, Linux and macOS evidence (EVTX, journald, unified
 # logs, disk images, triage zips) into a lateral movement timeline and graph.
 #
-# Upstream publishes no checksums, the hash below was computed from the
-# release binary. The version on crates.io can be older than the GitHub
+# Upstream publishes no checksums, the hash below is the digest shown for the
+# release file on GitHub. The version on crates.io can be older than the GitHub
 # release.
 #
 # To upgrade: change VERSION and SHA256_LINUX (sha256sum of the new binary).
