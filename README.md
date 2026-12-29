@@ -22,7 +22,7 @@ The repository includes a Makefile with the following targets:
 - `make check-versions` - compare the pinned tool versions with the latest releases (also run weekly by GitHub Actions)
 - `make test` - run shellcheck on the scripts
 
-The shell configuration is for bash, but the default shell in Kali is zsh. Change to bash with `chsh -s /bin/bash` and log in again to use it.
+The shell configuration is for Bash, but the default shell in Kali is Zsh. Change to Bash with `chsh -s /bin/bash` and log in again to use it.
 
 Install scripts exist for the following tools:
 
