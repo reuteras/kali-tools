@@ -19,8 +19,10 @@ The repository includes a Makefile with the following targets:
 - `make install` - install my versions of _.bashrc_, _.bash_aliases_ and _.vimrc_. Existing files that differ are saved as numbered backups, for example `.bashrc.~1~`
 - `make update` - update the installed packages
 - `make clean` - remove cached packages and zero free disk space before shrinking a VM disk
-- `make check-versions` - compare the pinned tool versions with the latest releases (also run weekly by GitHub Actions)
+- `make check-versions` - compare the pinned tool versions and checksums with the upstream releases
 - `make test` - run shellcheck on the scripts
+
+A GitHub Actions workflow runs the version check daily and opens a pull request when a pinned tool has a new release that is at least seven days old. Close the pull request to skip those versions.
 
 The shell configuration is for Bash, but the default shell in Kali is Zsh. Change to Bash with `chsh -s /bin/bash` and log in again to use it.
 
