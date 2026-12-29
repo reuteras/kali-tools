@@ -6,9 +6,11 @@
 
 Tools and configurations for my [Kali](https://www.kali.org/) installation.
 
-Basic installation is done with:
+Clone the repository to _~/kali-tools_, since _.bashrc_ adds _~/kali-tools/bin_ to `PATH`, and run the basic installation:
 
 ```bash
+git clone https://github.com/reuteras/kali-tools.git ~/kali-tools
+cd ~/kali-tools
 ./bin/setup.sh
 ```
 
@@ -17,7 +19,10 @@ The repository includes a Makefile with the following targets:
 - `make install` - install my versions of _.bashrc_, _.bash_aliases_ and _.vimrc_. Existing files that differ are saved as numbered backups, for example `.bashrc.~1~`
 - `make update` - update the installed packages
 - `make clean` - remove cached packages and zero free disk space before shrinking a VM disk
+- `make check-versions` - compare the pinned tool versions with the latest releases (also run weekly by GitHub Actions)
 - `make test` - run shellcheck on the scripts
+
+The shell configuration is for Bash, but the default shell in Kali is Zsh. Change to Bash with `chsh -s /bin/bash` and log in again to use it.
 
 Install scripts exist for the following tools:
 
@@ -42,6 +47,7 @@ I have a wireless card from [Alfa](https://www.alfa.com.tw/). To install the dri
 The script does the following:
 
 ```bash
+sudo apt-get update
 sudo apt-get install -y realtek-rtl88xxau-dkms
 sudo modprobe 88XXau
 sudo ip link set wlan0 down
@@ -77,10 +83,10 @@ The script installs the pinned release binary on x86_64 and builds the same tag 
 
 ```bash
 ./bin/install-masstin.sh
-masstin -a parse-massive -d /evidence/case -o timeline.csv
+masstin -a parse -d /evidence/case -o timeline.csv
 ```
 
-The script installs the pinned release binary on x86_64 and builds the same tag with Cargo on arm64. Use the GitHub releases, the version on crates.io is outdated.
+The script installs the pinned release binary on x86_64 and builds the same tag with Cargo on arm64. The version on crates.io can be older than the GitHub release.
 
 ## Other tools
 

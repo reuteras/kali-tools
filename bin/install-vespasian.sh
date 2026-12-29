@@ -28,7 +28,10 @@ x86_64)
     ;;
 aarch64)
     # No prebuilt arm64 binary upstream, build the tagged release with Go.
-    command -v go > /dev/null 2>&1 || sudo apt install -y golang-go
+    if ! command -v go > /dev/null 2>&1; then
+        sudo apt-get update
+        sudo apt-get install -y golang-go
+    fi
     GOTOOLCHAIN=local GOBIN="$BIN_DIR" \
         go install "github.com/praetorian-inc/vespasian/cmd/vespasian@v${VERSION}"
     ;;
@@ -38,6 +41,9 @@ aarch64)
     ;;
 esac
 
-command -v chromium > /dev/null 2>&1 || sudo apt install -y chromium
+if ! command -v chromium > /dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y chromium
+fi
 
 echo "Installed vespasian v${VERSION} in $BIN_DIR."

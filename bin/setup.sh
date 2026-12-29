@@ -37,10 +37,8 @@ PACKAGES=(
     pv
 )
 
-info-message "Running apt-get update."
-apt-noninteractive -qq update
-info-message "Running apt-get dist-upgrade."
-apt-noninteractive -y dist-upgrade
+info-message "Updating installed packages."
+"$(dirname "$(readlink -f "$0")")/update.sh"
 
 ARCH=$(uname -m)
 if [[ "$ARCH" == "x86_64" ]]; then

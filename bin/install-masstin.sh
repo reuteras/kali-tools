@@ -4,15 +4,15 @@
 # logs, disk images, triage zips) into a lateral movement timeline and graph.
 #
 # Upstream publishes no checksums, the hash below was computed from the
-# v1.4.0 release binary. Note that crates.io is outdated (0.14.0), so
-# don't use "cargo install masstin".
+# release binary. The version on crates.io can be older than the GitHub
+# release.
 #
 # To upgrade: change VERSION and SHA256_LINUX (sha256sum of the new binary).
 
 set -euo pipefail
 
-VERSION="1.4.0"
-SHA256_LINUX="137af8e5c2012ac667555529b78e096959c13dc7bedcfbc02d1c78b913ce8485"
+VERSION="1.5.3"
+SHA256_LINUX="520b01304f159bb1a8ed66d857f057a122f10c2af76105b3dd864e9051b63580"
 BIN_DIR="$HOME/bin"
 
 mkdir -p "$BIN_DIR"
@@ -28,7 +28,8 @@ x86_64)
     ;;
 aarch64)
     # No prebuilt arm64 binary upstream, build the tagged release with Cargo.
-    sudo apt install -y build-essential cargo pkg-config
+    sudo apt-get update
+    sudo apt-get install -y build-essential cargo pkg-config
     cargo install --locked --root "$HOME/.local" \
         --git https://github.com/jupyterj0nes/masstin --tag "v${VERSION}"
     ln -sf "$HOME/.local/bin/masstin" "$BIN_DIR/masstin"

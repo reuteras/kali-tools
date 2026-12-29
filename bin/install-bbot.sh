@@ -5,9 +5,12 @@
 
 set -euo pipefail
 
-VERSION="3.1.0"
+VERSION="3.1.1"
 
-command -v pipx > /dev/null 2>&1 || sudo apt-get install -y pipx
+if ! command -v pipx > /dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y pipx
+fi
 
 pipx install --force "bbot==${VERSION}"
 pipx ensurepath
