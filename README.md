@@ -22,6 +22,8 @@ The repository includes a Makefile with the following targets:
 - `make check-versions` - compare the pinned tool versions and checksums with the upstream releases
 - `make test` - run shellcheck on the scripts
 
+The scripts that check, install and update pinned tools have tests, which CI runs for every pull request. They change nothing outside a temporary directory. Run them on Linux with `bats tests/`.
+
 A GitHub Actions workflow runs the version check daily and opens a pull request when a pinned tool has a new release that is at least seven days old. Close the pull request to skip those versions.
 
 The shell configuration is for Bash, but the default shell in Kali is Zsh. Change to Bash with `chsh -s /bin/bash` and log in again to use it.
