@@ -29,6 +29,8 @@ jobs:
       - name: Lint Code Base
         uses: super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854 # v9.0.0
         env:
+          # tests/helper.bash is sourced, not run, so it is not executable.
+          BASH_EXEC_IGNORE_LIBRARIES: true
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VALIDATE_BIOME_FORMAT: false
           VALIDATE_JSON_PRETTIER: false
@@ -36,12 +38,33 @@ jobs:
           VALIDATE_SPELL_CODESPELL: false
           VALIDATE_YAML_PRETTIER: false
 
+  # Unit tests (tests/*.bats) for the scripts in bin/. Stubs replace curl,
+  # gh and sudo, so nothing reaches the network or changes the system.
+  bats:
+    name: bats
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install bats
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bats
+
+      - name: Run tests
+        run: bats tests/
+
   # The required check (ruleset required-checks) that Dependabot auto-merge
   # waits for; see dev-docs docs/github.md.
   checks-passed:
     name: Checks passed
     if: always()
-    needs: [build]
+    needs: [build, bats]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
