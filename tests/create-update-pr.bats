@@ -11,7 +11,7 @@ setup() {
     git config --global user.name test
     git config --global user.email test@example.com
     git config --global init.defaultBranch main
-    cat >"$REPO/bin/check-versions.sh" <<'EOF'
+    cat > "$REPO/bin/check-versions.sh" << 'EOF'
 #!/bin/bash
 echo "check-versions.sh $*" >>"$CALLS"
 echo "OK        install-masstin.sh: 1.0.0"
@@ -29,7 +29,7 @@ EOF
     git -C "$REPO" commit -q -m first
     git -C "$REPO" push -q origin main
     # $KNOWN: titles of all pull requests, $OPEN: number of the open one.
-    stub gh <<'EOF'
+    stub gh << 'EOF'
 case "$*" in
 "pr list "*"--state all"*) [[ -z "${KNOWN:-}" ]] || echo "$KNOWN" ;;
 "pr list "*"--state open"*) echo "${OPEN:-}" ;;

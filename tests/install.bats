@@ -7,21 +7,21 @@ load helper
 setup() {
     common_setup
     export ARCH=x86_64
-    stub uname <<<'echo "$ARCH"'
-    stub sudo </dev/null
-    stub cargo </dev/null
-    stub go </dev/null
-    stub chromium </dev/null
+    stub uname <<< 'echo "$ARCH"'
+    stub sudo < /dev/null
+    stub cargo < /dev/null
+    stub go < /dev/null
+    stub chromium < /dev/null
     # Downloads: $ROOT/file.
-    stub curl <<'EOF'
+    stub curl << 'EOF'
 while [ "$1" != -o ]; do shift; done
 cp "$ROOT/file" "$2"
 EOF
-    stub unzip <<'EOF'
+    stub unzip << 'EOF'
 while [ "$1" != -d ]; do shift; done
 cp "$ROOT/file" "$2/capa"
 EOF
-    printf '#!/bin/sh\necho "capa ${CAPA_VERSION:-1.0.0}"\n' >"$ROOT/file"
+    printf '#!/bin/sh\necho "capa ${CAPA_VERSION:-1.0.0}"\n' > "$ROOT/file"
 }
 
 file_sha() { sha256sum "$ROOT/file" | cut -d' ' -f1; }
@@ -108,7 +108,7 @@ file_sha() { sha256sum "$ROOT/file" | cut -d' ' -f1; }
 }
 
 @test "bbot: the pinned version is installed" {
-    stub pipx </dev/null
+    stub pipx < /dev/null
     pin install-bbot.sh VERSION=1.0.0
     run "$REPO/bin/install-bbot.sh"
     [ "$status" -eq 0 ]

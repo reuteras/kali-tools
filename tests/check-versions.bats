@@ -7,7 +7,7 @@ setup() {
     common_setup
     mkdir -p "$ROOT/web"
     # The web server: one file for each repository or package.
-    stub curl <<'EOF'
+    stub curl << 'EOF'
 url=${*: -1}
 name=${url#https://api.github.com/repos/}
 name=${name#https://pypi.org/pypi/}
@@ -34,11 +34,14 @@ github() {
     date=$(ago "$3 days")
     shift 3
     for item; do assets+=("{\"name\": \"${item%%=*}\", \"digest\": \"sha256:${item#*=}\"}"); done
-    [ -f "$file" ] || echo '[]' >"$file"
+    [ -f "$file" ] || echo '[]' > "$file"
     jq --argjson new "{\"tag_name\": \"v$version\", \"published_at\": \"$date\",
         \"draft\": false, \"prerelease\": false,
-        \"assets\": [$(IFS=,; echo "${assets[*]}")]}" \
-        --argjson flags "${FLAGS:-{\}}" '. + [$new + $flags]' "$file" >"$file.new"
+        \"assets\": [$(
+        IFS=,
+        echo "${assets[*]}"
+    )]}" \
+        --argjson flags "${FLAGS:-{\}}" '. + [$new + $flags]' "$file" > "$file.new"
     mv "$file.new" "$file"
 }
 
@@ -50,10 +53,10 @@ capa() {
 # pypi VERSION DAYS [YANKED]: add a bbot release.
 pypi() {
     local file=$ROOT/web/bbot
-    [ -f "$file" ] || echo '{"releases": {"0.0.1": []}}' >"$file"
+    [ -f "$file" ] || echo '{"releases": {"0.0.1": []}}' > "$file"
     jq --arg v "$1" --arg date "$(date -u -d "$2 days ago" +%Y-%m-%dT%H:%M:%S.123456Z)" \
         --argjson yanked "${3:-false}" \
-        '.releases[$v] = [{upload_time_iso_8601: $date, yanked: $yanked}]' "$file" >"$file.new"
+        '.releases[$v] = [{upload_time_iso_8601: $date, yanked: $yanked}]' "$file" > "$file.new"
     mv "$file.new" "$file"
 }
 
@@ -123,7 +126,7 @@ OK        update-capa.sh: 1.0.0" ]
     [ "$status" -eq 0 ]
     [[ "$output" == *"UPDATED   capa from 1.0.0 to 2.0.0"* ]]
     run diff -r "$ROOT/before" "$REPO/bin"
-    [ "$(grep '^>' <<<"$output")" = "> VERSION=\"2.0.0\"
+    [ "$(grep '^>' <<< "$output")" = "> VERSION=\"2.0.0\"
 > SHA256_AMD64=\"$(sha e)\"
 > SHA256_ARM64=\"$(sha f)\"" ]
     check
@@ -160,7 +163,7 @@ OK        update-capa.sh: 1.0.0" ]
 }
 
 @test "no usable release is an error" {
-    echo '[]' >"$ROOT/web/vespasian"
+    echo '[]' > "$ROOT/web/vespasian"
     check
     [ "$status" -eq 2 ]
     [[ "$output" == *"install-vespasian.sh: found no usable release"* ]]

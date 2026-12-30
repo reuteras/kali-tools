@@ -12,7 +12,7 @@ stub() {
         echo '#!/bin/bash'
         echo 'echo "${0##*/} $*" >>"$CALLS"'
         cat
-    } >"$ROOT/stubs/$1"
+    } > "$ROOT/stubs/$1"
     chmod +x "$ROOT/stubs/$1"
 }
 
@@ -22,7 +22,7 @@ common_setup() {
     REPO=$ROOT/repo
     mkdir -p "$ROOT/stubs" "$HOME" "$REPO"
     cp -R "$SRC/bin" "$REPO/bin"
-    : >"$CALLS"
+    : > "$CALLS"
     PATH=$ROOT/stubs:$PATH
     unset GITHUB_TOKEN GH_TOKEN
 }
