@@ -12,7 +12,7 @@
 set -euo pipefail
 
 VERSION="1.5.3"
-SHA256_LINUX="520b01304f159bb1a8ed66d857f057a122f10c2af76105b3dd864e9051b63580"
+SHA256_LINUX="d7c570cf0e1dde3d9c1dceaadefbde628a96d6f9eca84f76978ffc7a1d2cf7ee"
 BIN_DIR="$HOME/bin"
 
 mkdir -p "$BIN_DIR"
