@@ -108,7 +108,7 @@ function check() {
             file="${file#tag:}"
             kind=commit length=40
             value=$(fetch_github -H "Accept: application/vnd.github.sha" \
-                "https://api.github.com/repos/$name/commits/tags/$file")
+                "https://api.github.com/repos/$name/commits/refs/tags/$file")
         else
             kind=SHA256 length=64
             value=$(jq -r --arg version "$target" --arg file "$file" \
