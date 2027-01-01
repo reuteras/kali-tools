@@ -24,7 +24,7 @@ body="New releases of tools pinned in \`bin/\`, at least 7 days old:
 
 $(sed -n 's/^UPDATED */- /p' <<< "$report")
 
-The SHA256 values are the digests GitHub shows for the release files. Read the release notes before merging. To skip these versions, close the pull request."
+The SHA256 values are the digests GitHub shows for the release files, and commits are those of the release tags. Read the release notes before merging. To skip these versions, close the pull request."
 
 # The same updates are already proposed, or were closed without merging
 known=$(gh pr list --head "$BRANCH" --state all --limit 100 --json title --jq '.[].title')

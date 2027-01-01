@@ -7,12 +7,14 @@
 # release file on GitHub. The version on crates.io can be older than the GitHub
 # release.
 #
-# To upgrade: change VERSION and SHA256_LINUX (sha256sum of the new binary).
+# To upgrade: change VERSION, SHA256_LINUX (sha256sum of the new binary) and
+# COMMIT (the commit of the release tag, built on arm64 as tags can be moved).
 
 set -euo pipefail
 
 VERSION="1.5.3"
-SHA256_LINUX="520b01304f159bb1a8ed66d857f057a122f10c2af76105b3dd864e9051b63580"
+SHA256_LINUX="d7c570cf0e1dde3d9c1dceaadefbde628a96d6f9eca84f76978ffc7a1d2cf7ee"
+COMMIT="92ee527fe7416a7582622969c93b7c8a7b07bf2d"
 BIN_DIR="$HOME/bin"
 
 mkdir -p "$BIN_DIR"
@@ -27,11 +29,11 @@ x86_64)
     install -m 755 "$TMP_DIR/masstin" "$BIN_DIR/masstin"
     ;;
 aarch64)
-    # No prebuilt arm64 binary upstream, build the tagged release with Cargo.
+    # No prebuilt arm64 binary upstream, build the release commit with Cargo.
     sudo apt-get update
     sudo apt-get install -y build-essential cargo pkg-config
     cargo install --locked --root "$HOME/.local" \
-        --git https://github.com/jupyterj0nes/masstin --tag "v${VERSION}"
+        --git https://github.com/jupyterj0nes/masstin --rev "$COMMIT"
     ln -sf "$HOME/.local/bin/masstin" "$BIN_DIR/masstin"
     ;;
 *)

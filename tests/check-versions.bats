@@ -17,7 +17,7 @@ cat "$ROOT/web/${name##*/}" 2>/dev/null || exit 22
 EOF
     # All tools are pinned to 1.0.0, which is also the newest release.
     pin install-bbot.sh VERSION=1.0.0
-    pin install-masstin.sh VERSION=1.0.0 SHA256_LINUX="$(sha a)"
+    pin install-masstin.sh VERSION=1.0.0 SHA256_LINUX="$(sha a)" COMMIT="$(commit a)"
     pin install-vespasian.sh VERSION=1.0.0 SHA256_AMD64="$(sha b)"
     pin update-capa.sh VERSION=1.0.0 SHA256_AMD64="$(sha c)" SHA256_ARM64="$(sha d)"
     pypi 1.0.0 30
@@ -45,7 +45,11 @@ github() {
     mv "$file.new" "$file"
 }
 
-masstin() { github masstin "$1" "$2" "masstin-v$1-linux=$(sha "$3")"; }
+# The commit of the tag is served as the file v<version>.
+masstin() {
+    github masstin "$1" "$2" "masstin-v$1-linux=$(sha "$3")"
+    commit "$3" > "$ROOT/web/v$1"
+}
 capa() {
     github capa "$1" "$2" "capa-v$1-linux.zip=$(sha "$3")" "capa-v$1-linux-arm64.zip=$(sha "$4")"
 }
@@ -113,7 +117,7 @@ OK        update-capa.sh: 1.0.0" ]
 @test "a version is never downgraded" {
     # Pinned to a release from yesterday, for example a security fix.
     masstin 1.2.0 1 e
-    pin install-masstin.sh VERSION=1.2.0 SHA256_LINUX="$(sha e)"
+    pin install-masstin.sh VERSION=1.2.0 SHA256_LINUX="$(sha e)" COMMIT="$(commit e)"
     check --update
     [ "$status" -eq 0 ]
     [[ "$output" == *"OK        install-masstin.sh: 1.2.0"* ]]
@@ -140,6 +144,32 @@ OK        update-capa.sh: 1.0.0" ]
     [[ "$output" == *"SHA256_ARM64 does not match capa-v1.0.0-linux-arm64.zip in mandiant/capa 1.0.0"* ]]
     [[ "$output" != *"OK        update-capa.sh"* ]]
     grep -qF "SHA256_ARM64=\"$(sha 9)\"" "$REPO/bin/update-capa.sh"
+}
+
+@test "--update writes the commit of the new tag" {
+    masstin 2.0.0 8 e
+    check --update
+    [ "$status" -eq 0 ]
+    grep -qx "COMMIT=\"$(commit e)\"" "$REPO/bin/install-masstin.sh"
+    check
+    [ "$status" -eq 0 ]
+}
+
+@test "a moved tag is an error" {
+    commit 9 > "$ROOT/web/v1.0.0"
+    check --update
+    [ "$status" -eq 2 ]
+    [[ "$output" == *"COMMIT does not match v1.0.0 in jupyterj0nes/masstin 1.0.0"* ]]
+    grep -qx "COMMIT=\"$(commit a)\"" "$REPO/bin/install-masstin.sh"
+}
+
+@test "a tag without a commit is an error" {
+    masstin 2.0.0 8 e
+    rm "$ROOT/web/v2.0.0"
+    check --update
+    [ "$status" -eq 2 ]
+    [[ "$output" == *"no commit for v2.0.0 in jupyterj0nes/masstin 2.0.0"* ]]
+    grep -qx 'VERSION="1.0.0"' "$REPO/bin/install-masstin.sh"
 }
 
 @test "a new release without a usable SHA256 is an error" {
@@ -178,8 +208,8 @@ OK        update-capa.sh: 1.0.0" ]
 
 @test "the token is sent to GitHub only" {
     GITHUB_TOKEN=secret check
-    [ "$(grep -c "Bearer secret https://api.github.com/" "$CALLS")" -eq 3 ]
-    [ "$(grep -c secret "$CALLS")" -eq 3 ]
+    [ "$(grep -c "Bearer secret .*https://api.github.com/" "$CALLS")" -eq 4 ]
+    [ "$(grep -c secret "$CALLS")" -eq 4 ]
 }
 
 @test "unknown options are an error" {
