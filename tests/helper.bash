@@ -42,3 +42,6 @@ not_called() { ! called "$1"; }
 
 # sha CHARACTER: a made-up SHA256 value.
 sha() { printf "$1%.0s" {1..64}; }
+
+# commit CHARACTER: a made-up commit hash.
+commit() { printf "$1%.0s" {1..40}; }

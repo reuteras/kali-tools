@@ -85,13 +85,13 @@ file_sha() { sha256sum "$ROOT/file" | cut -d' ' -f1; }
     [ -z "$(ls "$HOME/bin")" ]
 }
 
-@test "arm64: the pinned tag is built" {
+@test "arm64: the pinned commit or version is built" {
     export ARCH=aarch64
-    pin install-masstin.sh VERSION=1.0.0
+    pin install-masstin.sh VERSION=1.0.0 COMMIT="$(commit a)"
     pin install-vespasian.sh VERSION=1.0.0
     run "$REPO/bin/install-masstin.sh"
     [ "$status" -eq 0 ]
-    called "cargo install --locked --root $HOME/.local --git https://github.com/jupyterj0nes/masstin --tag v1.0.0"
+    called "cargo install --locked --root $HOME/.local --git https://github.com/jupyterj0nes/masstin --rev $(commit a)"
     run "$REPO/bin/install-vespasian.sh"
     [ "$status" -eq 0 ]
     called "go install github.com/praetorian-inc/vespasian/cmd/vespasian@v1.0.0"
